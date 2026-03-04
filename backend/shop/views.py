@@ -13,6 +13,8 @@ from .serializers import (
     CategorySerializer, ProductSerializer, OrderSerializer,
     CartSerializer, CustomerSerializer
 )
+from rest_framework.views import APIView
+from rest_framework.permissions import AllowAny
 
 
 class CategoryViewSet(viewsets.ModelViewSet):
@@ -181,3 +183,57 @@ class OrderViewSet(viewsets.ModelViewSet):
 
         except Cart.DoesNotExist:
             return Response({'error': 'Cart not found'}, status=status.HTTP_404_NOT_FOUND)
+
+
+class GuestCheckoutView(APIView):
+    """Allow a guest to create an order (Cash on Delivery) without authentication.
+    Expects JSON: { name, email, phone, address, city, state, zip_code, items: [{product_id, quantity}], payment_method }
+    """
+    permission_classes = [AllowAny]
+
+    def post(self, request):
+        data = request.data
+        items = data.get('items', [])
+        if not items:
+            return Response({'error': 'No items provided'}, status=status.HTTP_400_BAD_REQUEST)
+
+        # Generate order number
+        order_number = f"GUEST-{''.join(random.choices(string.ascii_uppercase + string.digits, k=10))}"
+
+        total_amount = 0
+        order_items = []
+        for it in items:
+            try:
+                product = Product.objects.get(id=it.get('product_id'))
+            except Product.DoesNotExist:
+                return Response({'error': f"Product {it.get('product_id')} not found"}, status=status.HTTP_404_NOT_FOUND)
+            qty = int(it.get('quantity', 1))
+            total_amount += float(product.price) * qty
+            order_items.append({'product': product, 'quantity': qty, 'price': product.price})
+
+        tax = total_amount * 0.0  # keep 0 for guest orders (or adjust)
+        shipping_cost = 0
+
+        order = Order.objects.create(
+            user=None,
+            order_number=order_number,
+            total_amount=total_amount,
+            tax=tax,
+            shipping_cost=shipping_cost,
+            shipping_address=data.get('address', ''),
+            shipping_city=data.get('city', ''),
+            shipping_state=data.get('state', ''),
+            shipping_zip=data.get('zip_code', ''),
+            status='pending'
+        )
+
+        for oi in order_items:
+            OrderItem.objects.create(
+                order=order,
+                product=oi['product'],
+                quantity=oi['quantity'],
+                price=oi['price']
+            )
+
+        serializer = OrderSerializer(order)
+        return Response(serializer.data, status=status.HTTP_201_CREATED)

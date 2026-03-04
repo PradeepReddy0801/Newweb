@@ -41,4 +41,5 @@ export const orderAPI = {
   getAll: () => api.get('/orders/'),
   getById: (id) => api.get(`/orders/${id}/`),
   createFromCart: (shippingData) => api.post('/orders/create_from_cart/', shippingData),
+  guestCheckout: (payload) => api.post('/guest_checkout/', payload),
 };
