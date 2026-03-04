@@ -1,0 +1,171 @@
+═══════════════════════════════════════════════════════════════════════════════
+    🚜 HARVESTER SHOP - LOCAL DEVELOPMENT STARTUP GUIDE 🚜
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ SETUP COMPLETE! Everything is ready to run locally.
+
+═══════════════════════════════════════════════════════════════════════════════
+🚀 QUICK START (Open 3 separate terminals/command prompts)
+═══════════════════════════════════════════════════════════════════════════════
+
+OPTION 1: Using Batch Files (Easiest! ✓)
+────────────────────────────────────────────
+
+1. START BACKEND:
+   Double-click: d:\APP\harvester-shop\START_BACKEND.bat
+   
+   Expected output:
+   ✓ "Starting development server at http://127.0.0.1:8000/"
+   ✓ "Quit the server with CTRL-BREAK"
+
+2. START FRONTEND (in a new command prompt):
+   Double-click: d:\APP\harvester-shop\START_FRONTEND.bat
+   
+   Expected output:
+   ✓ "webpack compiled..."
+   ✓ "Local: http://localhost:3000"
+
+3. IMPORT SAMPLE PRODUCTS (in a new command prompt):
+   Double-click: d:\APP\harvester-shop\IMPORT_PRODUCTS.bat
+   
+   Expected output:
+   ✓ "Created sample data..."
+   ✓ "✅ Successfully imported..."
+
+═══════════════════════════════════════════════════════════════════════════════
+OPTION 2: Using PowerShell Commands
+────────────────────────────────────────────
+
+Terminal 1 - Backend:
+───────────────────
+$env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
+cd d:\APP\harvester-shop\backend
+.\venv\Scripts\Activate
+python manage.py runserver 0.0.0.0:8000
+
+Terminal 2 - Frontend:
+─────────────────────
+$env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
+cd d:\APP\harvester-shop\frontend
+npm install
+npm start
+
+Terminal 3 - Import Products:
+────────────────────────────
+$env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
+cd d:\APP\harvester-shop\backend
+.\venv\Scripts\Activate
+python import_products.py sample
+
+═══════════════════════════════════════════════════════════════════════════════
+📱 ACCESS YOUR APPLICATIONS
+═══════════════════════════════════════════════════════════════════════════════
+
+After starting all services (10-30 seconds), access:
+
+✅ Website:        http://localhost:3000
+   └─ Browse products, search, add to cart
+   
+✅ API:            http://localhost:8000/api/shop/
+   └─ Products:       http://localhost:8000/api/shop/products/
+   └─ Categories:     http://localhost:8000/api/shop/categories/
+   └─ Cart:           http://localhost:8000/api/shop/cart/
+   
+✅ Admin Panel:    http://localhost:8000/admin
+   └─ Username: admin
+   └─ Password: admin123
+   └─ Manage products, categories, view orders
+
+═══════════════════════════════════════════════════════════════════════════════
+📋 ADMIN CREDENTIALS
+═══════════════════════════════════════════════════════════════════════════════
+
+URL:      http://localhost:8000/admin
+Username: admin
+Password: admin123
+
+First time?
+1. Go to http://localhost:8000/admin
+2. Login with above credentials
+3. Click "Categories" → Add Categories
+4. Click "Products" → Add your products
+5. Refresh http://localhost:3000 to see products
+
+═══════════════════════════════════════════════════════════════════════════════
+🧪 TESTING THE SETUP
+═══════════════════════════════════════════════════════════════════════════════
+
+After starting everything, test:
+
+1. Backend API:
+   curl http://localhost:8000/api/shop/products/
+   (Should return JSON list of products)
+
+2. Frontend:
+   Open http://localhost:3000
+   (Should show homepage with products)
+
+3. Admin:
+   Open http://localhost:8000/admin
+   (Should show login - use admin/admin123)
+
+═══════════════════════════════════════════════════════════════════════════════
+📦 DATABASE & DATA
+═══════════════════════════════════════════════════════════════════════════════
+
+Database File: d:\APP\harvester-shop\backend\db.sqlite3
+(SQLite - no setup needed!)
+
+Sample Products Already Created:
+✓ CLAAS Combine Harvester LEXION 770
+✓ John Deere Tractor 7R 330
+✓ AGCO Massey Ferguson Tractor 4708
+✓ Combine Harvester Blade Kit
+✓ Tractor Hydraulic Hose Set
+
+To import your own products:
+- Edit: d:\APP\harvester-shop\backend\products.csv
+- Run: python import_products.py csv products.csv
+
+═══════════════════════════════════════════════════════════════════════════════
+⚠️ TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════════
+
+Backend won't start:
+→ Make sure venv is activated
+→ Check Python is installed: python --version
+→ Reinstall packages: pip install -r requirements.txt
+
+React won't start:
+→ Install dependencies first: npm install
+→ Clear cache: npm cache clean --force
+→ Delete node_modules folder and reinstall
+
+Connection errors:
+→ Ensure backend runs on port 8000
+→ Ensure frontend runs on port 3000
+→ Check Windows Firewall isn't blocking
+
+Admin login fails:
+→ Reset password: Run IMPORT_PRODUCTS.bat or create new superuser
+
+═══════════════════════════════════════════════════════════════════════════════
+🎯 NEXT STEPS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. ✅ Start all services (use batch files or commands above)
+2. ✅ Open http://localhost:3000 in browser
+3. ✅ Add your products via admin panel
+4. ✅ Test shopping cart functionality
+5. ✅ When ready, deploy to Azure (will share deployment guide)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Ready to start? 
+→ Use START_BACKEND.bat
+→ Use START_FRONTEND.bat  
+→ Use IMPORT_PRODUCTS.bat
+
+Then visit: http://localhost:3000 🚀
+
+═══════════════════════════════════════════════════════════════════════════════
